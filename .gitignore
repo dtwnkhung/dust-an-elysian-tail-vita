@@ -1,0 +1,30 @@
+# Build outputs
+build*/
+*.vpk
+*.self
+*.velf
+*.elf
+*.o
+*.obj
+*.dSYM/
+
+# User-supplied game data & runtime outputs (never commit)
+dust_data/
+prepared_data/
+*.ipa
+*.xnb
+*.xwb
+*.xsb
+*.xgs
+*.pak
+*.sav
+*.log
+*.bmp
+*.psp2dmp
+
+# OS / editor / Python caches
+.DS_Store
+__pycache__/
+*.pyc
+.vscode/
+.idea/

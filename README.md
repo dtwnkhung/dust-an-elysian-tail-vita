@@ -21,6 +21,16 @@ Tested with *Dust: An Elysian Tail* iOS v1.7 whose extracted ARMv7 Mach-O slice
 > on real PS Vita hardware, though occasional visual/audio quirks or heavy-scene slowdowns
 > may still occur.
 
+## Screenshots (Captured on Real PS Vita Hardware)
+
+| Aurora Village (Chapter 1) | Abadis Forest Combat (Chapter 2) |
+| :---: | :---: |
+| ![Aurora Village](screenshots/01_aurora_village.png) | ![Abadis Forest Combat](screenshots/02_abadis_forest_combat.png) |
+| **Sorrowing Meadow (Chapter 3)** | **Blackmoor Mountains Blizzard (Chapter 4)** |
+| ![Sorrowing Meadow](screenshots/03_sorrowing_meadow.png) | ![Blackmoor Mountains Blizzard](screenshots/04_blackmoor_blizzard.png) |
+| **Everdawn Basin (Chapter 5)** | **Final Boss Arena (Chapter 5)** |
+| ![Everdawn Basin](screenshots/05_everdawn_basin.png) | ![Final Boss Arena](screenshots/06_final_boss_gaius.png) |
+
 ## What you need before starting
 
 - A PS Vita or PSTV running custom firmware (HENkaku / Ensō) with **VitaShell**.

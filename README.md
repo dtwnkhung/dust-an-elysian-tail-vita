@@ -2,6 +2,10 @@
 
 This is a wrapper/loader port of *Dust: An Elysian Tail* (iOS) for the **PS Vita**.
 
+[Download v0.1.1-alpha](https://github.com/dtwnkhung/dust-an-elysian-tail-vita/releases/tag/v0.1.1-alpha) · [Setup instructions](#setup-instructions-for-end-users) · [Report a bug](#reporting-bugs)
+
+This release updates the LiveArea artwork. It uses the same loader as v0.1.0-alpha.
+
 The port works by loading the official iOS ARMv7 Mach-O executable (`DAET_iOS`) into
 memory via `kubridge`, realizing its Objective-C 2.0 runtime metadata, resolving its
 Darwin/iOS/Xamarin/Mono/OpenGLES/OpenAL/MFi imports with native PS Vita reimplementations,
@@ -17,16 +21,17 @@ file.**
 Tested with *Dust: An Elysian Tail* iOS v1.7 whose extracted ARMv7 Mach-O slice
 (`DAET_iOS.armv7`) is `14,526,880` bytes (`cryptid = 0`, unencrypted).
 
-> **Alpha Release Notice:** This is an early **Alpha** build shared for community testing.
-> **It has not been played through from start to finish.** On real PS Vita hardware:
+> **Community alpha** — A full playthrough is still untested.
 >
-> - Only the opening section (prologue and the Glade) has been played by hand, for a few minutes.
+> - **Local saving and loading worked on a real PS Vita.** After saving, closing the game
+>   completely and relaunching it, the tester resumed at the correct point.
+> - Manual gameplay testing has focused on the prologue and the Glade.
 > - Areas from all 5 story chapters, the Final Boss arena and the Challenge Arena were loaded
 >   from generated save files and briefly exercised with scripted input. Most of these checks
 >   used an earlier build with a lower render resolution.
-> - **Saving your progress has not been confirmed yet.**
 >
-> Expect bugs, crashes and slowdowns, and please [report them](#reporting-bugs).
+> Back up `ux0:data/dust/save/` before testing. Please [report](#reporting-bugs) any
+> progression issues, crashes or slowdowns, especially during longer sessions.
 
 ## Screenshots (Captured on Real PS Vita Hardware)
 
@@ -44,7 +49,7 @@ Tested with *Dust: An Elysian Tail* iOS v1.7 whose extracted ARMv7 Mach-O slice
 - Around **1.1 GB** of free space on `ux0:`.
 - Your own legally obtained, unencrypted iOS `.ipa` backup of *Dust: An Elysian Tail*
   (v1.7, containing the ARMv7 slice).
-- **Python 3** on your PC (and optionally `ffmpeg` if you want cutscene videos transcoded
+- **Python 3.9 or newer** on your PC (and optionally `ffmpeg` if you want cutscene videos transcoded
   for `SceAvPlayer`).
 
 ## Setup Instructions (For End Users)
@@ -93,8 +98,8 @@ What this script does automatically:
 
 ### 4. Copy the prepared files to your PS Vita
 
-Copy the **contents** of `dust_data/` into `ux0:data/dust/` on your PS Vita so you end up
-with paths like:
+Copy the **contents** of `dust_data/` into `ux0:data/dust/` on your PS Vita.
+Include the hidden folder **`.monotouch-32/`**. Check that these paths exist after copying.
 
 ```text
 ux0:data/dust/DAET_iOS.armv7
@@ -105,8 +110,7 @@ ux0:data/dust/Content/...
 ```
 
 Transfer options (fastest first):
-- **SD2Vita / microSD:** Put the card directly into your PC and copy `dust_data/*` into
-  `ux0:data/dust/`.
+- **SD2Vita / microSD:** Insert the card into your PC and enable hidden files in your file manager.
 - **USB:** Open VitaShell, press `Select` (set to USB mode), and copy via PC.
 - **FTP:** Open VitaShell, press `Select` (FTP mode), and transfer via FileZilla.
 
@@ -159,7 +163,7 @@ The loader emulates an Apple MFi Extended Gamepad (`GCController`) plus front to
 
 ## Reporting Bugs
 
-Please open a [GitHub issue](../../issues) and include:
+Please open a [GitHub issue](https://github.com/dtwnkhung/dust-an-elysian-tail-vita/issues/new) and include the following details.
 
 - Vita model (1000 / 2000 / PSTV), firmware, storage type, plugins and CPU/GPU overclock.
 - The release version of the VPK you installed.
@@ -170,19 +174,17 @@ Please open a [GitHub issue](../../issues) and include:
 
 ## Known Issues (Alpha)
 
-- **Saving is unconfirmed:** No test so far has shown progress being saved. Try saving at a
-  Save Statue early, restart the game, and check that your save loads.
-- **Frame rate:** In a short hand-played session of the opening section the median was about
-  35 FPS, with drops to 17 FPS. In scripted tests the Final Boss fight ran at about 24–25 FPS
-  and the Blackmoor Mountains blizzard at about 21–32 FPS.
+- **Frame rate** — Periodic gameplay samples from a short opening session had a median of
+  33 FPS and a low of 17 FPS. Scripted tests recorded 24–25 FPS during the Final Boss
+  fight and 21–32 FPS in the Blackmoor Mountains blizzard.
 - **Long sessions are untested:** Audio memory already went past its reserved pool in a
   short session, so stability over long play is unknown.
 - **First-load audio hitch (~0.5–1.0s):** Large music tracks still have a brief ~0.5–1.0s
   loading pause on first entry while streaming 16 MB PCM into OpenAL.
 - **Cutscene videos:** Requires `ffmpeg` transcoding during `prepare_dust_data.py`; if
   skipped (`--skip-video`), cutscenes gracefully advance without blocking progression.
-- **Online/iOS services:** Game Center achievements and iCloud saves are stubbed out;
-  local saves work normally at `ux0:data/dust/save/`.
+- **Online services** — Game Center achievements and iCloud saves are unavailable.
+  The game stores local saves in `ux0:data/dust/save/`.
 
 ## Build Instructions (For Developers)
 

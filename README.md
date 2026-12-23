@@ -7,9 +7,10 @@ memory via `kubridge`, realizing its Objective-C 2.0 runtime metadata, resolving
 Darwin/iOS/Xamarin/Mono/OpenGLES/OpenAL/MFi imports with native PS Vita reimplementations,
 and applying minimal runtime patches so the game runs natively on PS Vita hardware.
 
-**This software does not contain the original code, executables, assets, or other
-non-redistributable parts of the game. The authors do not promote or condone piracy
-in any way. To launch and play the game on their PS Vita device, users must provide
+**This software does not contain the game's original code, executables, or game data.
+The only game material included is the LiveArea artwork (icon, background, splash and
+startup images under `sce_sys/`), which remains the property of its copyright owner.
+The authors do not promote or condone piracy in any way. To launch and play the game on their PS Vita device, users must provide
 their own legally obtained copy of the game in the form of an unencrypted iOS `.ipa`
 file.**
 
@@ -17,9 +18,15 @@ Tested with *Dust: An Elysian Tail* iOS v1.7 whose extracted ARMv7 Mach-O slice
 (`DAET_iOS.armv7`) is `14,526,880` bytes (`cryptid = 0`, unencrypted).
 
 > **Alpha Release Notice:** This is an early **Alpha** build shared for community testing.
-> All 5 story chapters, the Final Boss, Save Statues, and Challenge Arena have been verified
-> on real PS Vita hardware, though occasional visual/audio quirks or heavy-scene slowdowns
-> may still occur.
+> **It has not been played through from start to finish.** On real PS Vita hardware:
+>
+> - Only the opening section (prologue and the Glade) has been played by hand, for a few minutes.
+> - Areas from all 5 story chapters, the Final Boss arena and the Challenge Arena were loaded
+>   from generated save files and briefly exercised with scripted input. Most of these checks
+>   used an earlier build with a lower render resolution.
+> - **Saving your progress has not been confirmed yet.**
+>
+> Expect bugs, crashes and slowdowns, and please [report them](#reporting-bugs).
 
 ## Screenshots (Captured on Real PS Vita Hardware)
 
@@ -150,11 +157,26 @@ The loader emulates an Apple MFi Extended Gamepad (`GCController`) plus front to
   PCM pool, and ARM NEON 2×2 downscaling for oversized (`>= 1100x1100`) RGBA sprite and
   portrait sheets.
 
+## Reporting Bugs
+
+Please open a [GitHub issue](../../issues) and include:
+
+- Vita model (1000 / 2000 / PSTV), firmware, storage type, plugins and CPU/GPU overclock.
+- The release version of the VPK you installed.
+- The chapter or area, what you were doing, and a screenshot or video if possible.
+- The log file `ux0:data/dust/dust_vita.log`. **Copy it before you launch the game again,
+  because it is overwritten on every launch.**
+- If the game crashed, the newest `psp2core-*.psp2dmp` file in `ux0:data/`.
+
 ## Known Issues (Alpha)
 
-- **Heavy combat / weather drops:** Complex particle-heavy scenes (such as Blackmoor
-  Mountains blizzards and the Final Boss lava arena) can dip into the mid-20s to 30s FPS
-  on stock clocks; typical exploration and combat run at 40–55 FPS.
+- **Saving is unconfirmed:** No test so far has shown progress being saved. Try saving at a
+  Save Statue early, restart the game, and check that your save loads.
+- **Frame rate:** In a short hand-played session of the opening section the median was about
+  35 FPS, with drops to 17 FPS. In scripted tests the Final Boss fight ran at about 24–25 FPS
+  and the Blackmoor Mountains blizzard at about 21–32 FPS.
+- **Long sessions are untested:** Audio memory already went past its reserved pool in a
+  short session, so stability over long play is unknown.
 - **First-load audio hitch (~0.5–1.0s):** Large music tracks still have a brief ~0.5–1.0s
   loading pause on first entry while streaming 16 MB PCM into OpenAL.
 - **Cutscene videos:** Requires `ffmpeg` transcoding during `prepare_dust_data.py`; if
@@ -199,11 +221,14 @@ and greatly appreciated!
 
 MIT License — see [LICENSE](LICENSE).  
 `third_party/kubridge` is MIT-licensed by Andy Nguyen — see
-[third_party/kubridge/LICENSE](third_party/kubridge/LICENSE).
+[third_party/kubridge/LICENSE](third_party/kubridge/LICENSE).  
+The MIT License does **not** cover the *Dust: An Elysian Tail* artwork in `sce_sys/`
+(or the in-game screenshots in `screenshots/`).
 
 ## Disclaimer
 
-*Dust: An Elysian Tail* is a trademark of Humble Hearts LLC. All rights reserved.
+*Dust: An Elysian Tail* is a trademark of Humble Hearts LLC. The game and its artwork
+are the property of their respective owners. All rights reserved.
 
 The work presented in this repository is not "official" and is not produced, endorsed, or
 sanctioned by Humble Hearts LLC or any owner(s) of the aforementioned trademark(s).
